@@ -113,13 +113,13 @@ void MainMenu::onBtnOk() const {
             break;
 
         case MenuPos::LCD_BRIGHTNESS:
-            eb_fire(BusEvent::LCD_BRIGHTNESS_UP);
+            eb_fire(BusEvent::LCD_BRIGHTNESS_SETUP);
             break;
     }
 }
 
 void MainMenu::onBtnCancel() const {
-    if (pos == MenuPos::LCD_BRIGHTNESS) {
+    if (sm->get() != SystemState::IDLE && pos != MenuPos::IR_LEARN) {
         lcd->printClosing();
         sm->changeState(SystemState::IDLE);
     }

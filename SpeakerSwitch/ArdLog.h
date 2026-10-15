@@ -103,6 +103,14 @@
     #define LOG_MM(...) ((void)0)
 #endif
 
+/** Enable logger for: Storage */
+#define LOG_ST_ON true
+#if LOG && LOG_ST_ON
+    #define LOG_ST(...) log(__VA_ARGS__)
+#else
+    #define LOG_ST(...) ((void)0)
+#endif
+
 void log_setup();
 
 void log_cycle();

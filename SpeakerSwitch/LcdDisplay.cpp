@@ -20,7 +20,12 @@
 // https://docs.arduino.cc/learn/electronics/lcd-displays/
 static LiquidCrystal lcd(LC_LCD_RS, LC_LCD_E, LC_LCD_D4, LC_LCD_D5, LC_LCD_D6, LC_LCD_D7);
 
-LcdDisplay::LcdDisplay() : brightness(BRIGHTNESS_DEFAULT), pwmCounter(0) {
+LcdDisplay::LcdDisplay(SystemStateManager *ssm, Storage *sto) : ssm(ssm),
+                                                                sto(sto),
+                                                                changeBrightnessActive(false),
+                                                                brightness(BRIGHTNESS_DEFAULT),
+                                                                pwmCounter(0),
+                                                                digitalWriteBacklightVal(0) {
 }
 
 void LcdDisplay::printLine(const uint8_t row, const char *fmt) {
@@ -57,13 +62,14 @@ void LcdDisplay::printLines(const char *line1, const char *line2) {
     printLine(1, line2);
 }
 
-void LcdDisplay::onBrightnessUp() {
+void LcdDisplay::onBrightnessSetup() {
     printLine(0, "BRIGHTNESS");
-    brightness++;
-    if (brightness > BRIGHTNESS_MAX) {
-        brightness = BRIGHTNESS_MIN;
-    }
+    changeBrightnessActive = true;
+    printBrightness();
+    ssm->changeState(SystemState::CHANGE_BRIGHTNESS);
+}
 
+void LcdDisplay::printBrightness() {
     // Build progress bar: filled chars for brightness level, empty for rest
     char bar[17]; // 16 chars + null terminator
     for (uint8_t i = 0; i < 16; i++) {
@@ -73,26 +79,72 @@ void LcdDisplay::onBrightnessUp() {
     printLine(1, bar);
 }
 
+
+void LcdDisplay::onSystemStateChange(const SystemState state) {
+    if (changeBrightnessActive && state == SystemState::IDLE) {
+        changeBrightnessActive = false;
+        digitalWrite(LC_LCD_K, HIGH);
+        sto->saveBrightness(brightness);
+    }
+}
+
+void LcdDisplay::onBtnOk() {
+    if (!changeBrightnessActive) {
+        return;
+    }
+    brightness++;
+    if (brightness > BRIGHTNESS_MAX) {
+        brightness = BRIGHTNESS_MIN;
+    }
+    printBrightness();
+}
+
+void LcdDisplay::onBtnCancel() {
+    if (!changeBrightnessActive) {
+        return;
+    }
+    printClosing();
+
+    ssm->changeState(SystemState::IDLE);
+}
+
+void LcdDisplay::onCycle() {
+    if (ssm->get() == SystemState::IDLE || changeBrightnessActive) {
+        // Software PWM for backlight - called frequently from main loop
+        pwmCounter++;
+        if (pwmCounter >= BRIGHTNESS_MAX) {
+            pwmCounter = BRIGHTNESS_MIN;
+        }
+
+        if (pwmCounter < brightness) {
+            digitalWriteBacklight(HIGH);
+        } else {
+            digitalWriteBacklight(LOW);
+        }
+    } else {
+        digitalWriteBacklight(HIGH);
+    }
+}
+
+
+void LcdDisplay::digitalWriteBacklight(const uint8_t val) {
+    if (digitalWriteBacklightVal != val) {
+        digitalWriteBacklightVal = val;
+        digitalWrite(LC_LCD_K, val);
+    }
+}
+
 void LcdDisplay::setup() {
     pinMode(LC_LCD_K, OUTPUT);
-    digitalWrite(LC_LCD_K, HIGH);
+    digitalWriteBacklight(HIGH);
 
     lcd.begin(16, 2);
     lcd.noAutoscroll();
 
-    EB_REG(BusEvent::LCD_BRIGHTNESS_UP, this, onBrightnessUp);
-}
+    sto->loadBrightness(brightness);
 
-void LcdDisplay::onCycle() {
-    // Software PWM for backlight - called frequently from main loop
-    pwmCounter++;
-    if (pwmCounter >= BRIGHTNESS_MAX) {
-        pwmCounter = BRIGHTNESS_MIN;
-    }
-
-    if (pwmCounter < brightness) {
-        digitalWrite(LC_LCD_K, HIGH);
-    } else {
-        digitalWrite(LC_LCD_K, LOW);
-    }
+    EB_REG(BusEvent::LCD_BRIGHTNESS_SETUP, this, onBrightnessSetup);
+    EB_REG(BusEvent::BTN_CANCEL, this, onBtnCancel);
+    EB_REG(BusEvent::BTN_OK, this, onBtnOk);
+    EB_REG_ARG(BusEvent::SYSTEM_STATE_CHANGE, this, onSystemStateChange, SystemState);
 }

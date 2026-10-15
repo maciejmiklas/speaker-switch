@@ -24,13 +24,15 @@
 #include "LcdDisplay.h"
 #include "Display.h"
 #include "MainMenu.h"
+#include "Storage.h"
 #include "SystemStateManager.h"
 
 static SystemStateManager *ssm = new SystemStateManager();
 static Buttons *btn = new Buttons();
 static Relay *re = new Relay();
-static LcdDisplay *lcd = new LcdDisplay();
-static IrSubReceiver *irs = new IrSubReceiver(lcd, ssm);
+static Storage *sto = new Storage();
+static LcdDisplay *lcd = new LcdDisplay(ssm, sto);
+static IrSubReceiver *irs = new IrSubReceiver(lcd, ssm, sto);
 static YamahaTrigger *yt = new YamahaTrigger();
 static Display *disp = new Display(lcd, ssm, re);
 static MainMenu *mm = new MainMenu(ssm, lcd);
@@ -62,4 +64,3 @@ void loop() {
         dev[i]->onCycle();
     }
 }
-

@@ -64,7 +64,7 @@ enum class BusEvent: uint8_t {
 
     SYSTEM_STATE_CHANGE = 13,
 
-    LCD_BRIGHTNESS_UP = 14,
+    LCD_BRIGHTNESS_SETUP = 14,
 
     /* Number of elements in this enum. */
     COUNT = 15

@@ -18,15 +18,17 @@
 #include <IRremote.hpp>
 
 IrSubReceiver::IrSubReceiver(LcdDisplay *lcd,
-                             SystemStateManager *ssm) : lcd(lcd),
-                                                        ssm(ssm),
-                                                        lastChangeMs(0),
-                                                        irSignal1(5689),
-                                                        irSignal2(7737),
-                                                        irLearnSignal1(0),
-                                                        irLearnSignal2(0),
-                                                        state(IrState::RECEIVING),
-                                                        subCambridge(false) {
+                             SystemStateManager *ssm,
+                             Storage *sto) : lcd(lcd),
+                                             ssm(ssm),
+                                             sto(sto),
+                                             lastChangeMs(0),
+                                             irSignal1(5689),
+                                             irSignal2(7737),
+                                             irLearnSignal1(0),
+                                             irLearnSignal2(0),
+                                             state(IrState::RECEIVING),
+                                             subCambridge(false) {
 }
 
 void IrSubReceiver::onSpeakerToCambridge() {
@@ -79,7 +81,7 @@ void IrSubReceiver::learn() {
 void IrSubReceiver::printIrCode(const uint8_t row, const uint32_t signal) const {
     LOG_IR(F("%s S%d:%d"), NAME, row, signal);
     char buf[17];
-    snprintf(buf, sizeof(buf), "IR CODE: 0x%lX", (unsigned long) signal);
+    snprintf(buf, sizeof(buf), "IR CODE %d:0x%lX", (row+1), (unsigned long) signal);
     lcd->printLine(row, buf);
 }
 
@@ -128,7 +130,7 @@ void IrSubReceiver::onBtnOk() {
     state = IrState::RECEIVING;
     ssm->changeState(SystemState::IDLE);
 
-    Storage::saveIrSignals(irSignal1, irSignal2);
+    sto->saveIrSignals(irSignal1, irSignal2);
 }
 
 void IrSubReceiver::onShowCodes() {
@@ -172,7 +174,7 @@ void IrSubReceiver::setup() {
     IrReceiver.begin(IR_RECEIVE_PIN, ENABLE_LED_FEEDBACK);
 
     // Load IR signals from EEPROM if valid
-    if (Storage::loadIrSignals(irSignal1, irSignal2)) {
+    if (sto->loadIrSignals(irSignal1, irSignal2)) {
         LOG_IR(F("%s Loaded IR codes: 0x%lX, 0x%lX"), NAME, (unsigned long)irSignal1, (unsigned long)irSignal2);
     }
 

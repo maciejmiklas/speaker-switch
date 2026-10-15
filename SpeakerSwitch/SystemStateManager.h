@@ -25,7 +25,8 @@
 enum class SystemState: uint8_t {
     IDLE = 0,
     MAIN_MENU = 1,
-    IR_LEARN = 2
+    IR_LEARN = 2,
+    CHANGE_BRIGHTNESS = 3
 };
 
 class SystemStateManager : public Device {

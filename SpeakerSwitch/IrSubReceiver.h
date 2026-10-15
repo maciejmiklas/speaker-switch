@@ -35,7 +35,7 @@ enum class IrState: uint8_t {
 
 class IrSubReceiver : public Device {
 public:
-    IrSubReceiver(LcdDisplay *lcd, SystemStateManager *ssm);
+    IrSubReceiver(LcdDisplay *lcd, SystemStateManager *ssm, Storage *sto);
 
     void onLearn();
 
@@ -66,6 +66,7 @@ private:
 
     LcdDisplay *lcd;
     SystemStateManager *ssm;
+    Storage *sto;
     uint32_t lastChangeMs;
     uint32_t irSignal1;
     uint32_t irSignal2;

@@ -19,17 +19,27 @@
 
 #include <Arduino.h>
 #include <EEPROM.h>
+#include "ArdLog.h"
 
 class Storage {
 public:
-    static void saveIrSignals(uint32_t irSignal1, uint32_t irSignal2);
-    static bool loadIrSignals(uint32_t &irSignal1, uint32_t &irSignal2);
+    void saveIrSignals(uint32_t irSignal1, uint32_t irSignal2);
+
+    bool loadIrSignals(uint32_t &irSignal1, uint32_t &irSignal2);
+
+    void saveBrightness(uint8_t &value);
+
+    bool loadBrightness(uint8_t &value);
 
 private:
-    static constexpr uint16_t EEPROM_MAGIC_ADDR = 0;
+    static constexpr uint8_t EEPROM_MAGIC_ADDR = 0;
     static constexpr uint32_t EEPROM_MAGIC = 0xDEADBEEF;
-    static constexpr uint16_t EEPROM_IR_SIGNAL1_ADDR = 4;
-    static constexpr uint16_t EEPROM_IR_SIGNAL2_ADDR = 8;
+    static constexpr uint8_t EEPROM_ADDR1_IR_SIGNAL1 = 4;
+    static constexpr uint8_t EEPROM_ADDR2_IR_SIGNAL2 = 8;
+    static constexpr uint8_t EEPROM_ADDR3_BRIGHTNESS = 12;
+
+    bool magicCorrect();
+    void storeMagic();
 };
 
 #endif  // STORAGE_H

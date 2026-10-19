@@ -27,15 +27,18 @@ void MainMenu::onSystemStateChange(const SystemState state) {
 }
 
 void MainMenu::onBtnMenu() {
-    LOG_MM(F("%s POS %d"), NAME, static_cast<uint8_t>(pos));
-
+    if (sm->get() != SystemState::MAIN_MENU && sm->get() != SystemState::IDLE) {
+        return;
+    }
+    LOG_MM(F("%s MENU %d - %d"), NAME, static_cast<uint8_t>(pos), static_cast<uint8_t>(sm->get()));
     sm->changeState(SystemState::MAIN_MENU);
 
     // Move to next position, wrap to first when reaching end
     if (pos == MenuPos::LAST) {
         pos = MenuPos::FIRST;
+    }else {
+        pos = static_cast<MenuPos>(static_cast<uint8_t>(pos) + 1);
     }
-    pos = static_cast<MenuPos>(static_cast<uint8_t>(pos) + 1);
 
     switch (pos) {
         case MenuPos::FIRST:
@@ -71,8 +74,8 @@ void MainMenu::onBtnMenu() {
     }
 }
 
-void MainMenu::onBtnOk() const {
-    if (!sm->isMenuActive()) {
+void MainMenu::onBtnOk() {
+    if (sm->get() != SystemState::MAIN_MENU) {
         return;
     }
 
@@ -118,8 +121,8 @@ void MainMenu::onBtnOk() const {
     }
 }
 
-void MainMenu::onBtnCancel() const {
-    if (sm->get() != SystemState::IDLE && pos != MenuPos::IR_LEARN) {
+void MainMenu::onBtnCancel() {
+    if (sm->get() == SystemState::MAIN_MENU) {
         lcd->printClosing();
         sm->changeState(SystemState::IDLE);
     }
@@ -133,8 +136,5 @@ void MainMenu::onCycle() {
 }
 
 void MainMenu::setup() {
-    EB_REG(BusEvent::BTN_MENU, this, onBtnMenu);
-    EB_REG(BusEvent::BTN_OK, this, onBtnOk);
-    EB_REG(BusEvent::BTN_CANCEL, this, onBtnCancel);
     EB_REG_ARG(BusEvent::SYSTEM_STATE_CHANGE, this, onSystemStateChange, SystemState);
 }

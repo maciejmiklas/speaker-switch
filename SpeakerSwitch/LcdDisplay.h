@@ -22,8 +22,9 @@
 #include "Storage.h"
 #include "LiquidCrystal.h"
 #include "SystemStateManager.h"
+#include "ButtonListener.h"
 
-class LcdDisplay : public Device {
+class LcdDisplay : public Device, public ButtonListener {
 public:
     static constexpr uint8_t BRIGHTNESS_MIN = 1;
     static constexpr uint8_t BRIGHTNESS_MAX = 16;
@@ -32,28 +33,20 @@ public:
     LcdDisplay(SystemStateManager *ssm, Storage *sto);
 
     void onBrightnessSetup();
-
-    void onBtnOk();
-
     void onSystemStateChange(SystemState state);
-
-    void onBtnCancel();
-
     void clear(uint8_t row);
-
     void printAborting();
-
     void printClosing();
-
     void printSaving();
-
     void printLine(uint8_t row, const char *fmt);
-
     void printLines(const char *line1, const char *line2);
 
     void setup() override; // from Device.h
-
     void onCycle() override; // from Device.h
+
+    void onBtnCancel() override; // from ButtonListener
+    void onBtnMenu() override; // from ButtonListener
+    void onBtnOk() override; // from ButtonListener
 
 private:
     static constexpr const char *NAME = "LC";

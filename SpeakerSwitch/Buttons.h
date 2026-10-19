@@ -22,25 +22,26 @@
 #include "EventBus.h"
 #include "Device.h"
 #include "Util.h"
+#include "ButtonListener.h"
 
 class Buttons : public Device {
 public:
-    Buttons();
+    Buttons(ButtonListener **listeners, uint8_t listenersCount);
 
-    void setup() override;  // from Device.h
-
+    void setup() override; // from Device.h
     void onCycle() override; // from Device.h
 
 private:
     static constexpr const char *NAME = "BT";
+    static constexpr uint8_t MAX_LISTENERS = 4;
     uint32_t processMs;
     uint32_t repeatMs;
     uint8_t lastButton;
+    uint8_t listenerCount;
+    ButtonListener **btnListeners;
 
     static void setupButton(uint8_t pin);
-
     void readButtons();
-
     bool canProcess(uint8_t pin);
 };
 

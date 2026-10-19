@@ -26,7 +26,7 @@ public:
     /** Called only once after hard reset */
     virtual void setup() = 0;
 
-    virtual void onCycle();
+    virtual void onCycle() = 0;
 };
 
 #endif /* DEVICE_H_ */

@@ -87,7 +87,7 @@ static constexpr uint8_t LC_LCD_D7 = DIO_2;
 static constexpr uint8_t LC_LCD_K = DIO_7;
 
 // ######## Display(DS) ########
-static constexpr uint16_t DS_INFO_DELAY_MS = 3000;
+static constexpr uint16_t DS_INFO_DELAY_MS = 1000;
 
 // ######## SystemStateManager(SM) ########
 static constexpr uint16_t SM_IDLE_TIMEOUT_MS = 60000; // 60 seconds

@@ -32,6 +32,7 @@ public:
     bool loadBrightness(uint8_t &value);
 
 private:
+    static constexpr const char *NAME = "ST";
     static constexpr uint8_t EEPROM_MAGIC_ADDR = 0;
     static constexpr uint32_t EEPROM_MAGIC = 0xDEADBEEF;
     static constexpr uint8_t EEPROM_ADDR1_IR_SIGNAL1 = 4;

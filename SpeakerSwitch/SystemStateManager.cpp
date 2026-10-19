@@ -29,10 +29,6 @@ SystemState SystemStateManager::get() const {
     return state;
 }
 
-bool SystemStateManager::isMenuActive() const {
-    return state == SystemState::IR_LEARN || state == SystemState::MAIN_MENU;
-}
-
 void SystemStateManager::onCycle() {
     if (state != SystemState::IDLE
         && util_ms() > lastStateChange + SM_IDLE_TIMEOUT_MS) {
@@ -45,6 +41,7 @@ void SystemStateManager::changeState(const SystemState state) {
     lastStateChange = util_ms();
 
     if (this->state != state) {
+        LOG_MM(F("%s STATE %d"), NAME, static_cast<uint8_t>(state));
         this->state = state;
         eb_fire(BusEvent::SYSTEM_STATE_CHANGE, state);
     }

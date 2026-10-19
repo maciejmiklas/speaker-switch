@@ -23,10 +23,9 @@
 #include "Device.h"
 
 enum class SystemState: uint8_t {
-    IDLE = 0,
-    MAIN_MENU = 1,
-    IR_LEARN = 2,
-    CHANGE_BRIGHTNESS = 3
+    IDLE,
+    MAIN_MENU,
+    SUBMENU
 };
 
 class SystemStateManager : public Device {
@@ -34,15 +33,9 @@ public:
     SystemStateManager();
 
     SystemState get() const;
-
-    bool isMenuActive() const;
-
     void onAnyButtonPress();
-
     void changeState(SystemState state);
-
     void setup() override; // from Device.h
-
     void onCycle() override; // from Device.h
 
 private:

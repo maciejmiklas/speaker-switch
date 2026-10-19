@@ -28,7 +28,6 @@
 #include "SystemStateManager.h"
 
 static SystemStateManager *ssm = new SystemStateManager();
-static Buttons *btn = new Buttons();
 static Relay *re = new Relay();
 static Storage *sto = new Storage();
 static LcdDisplay *lcd = new LcdDisplay(ssm, sto);
@@ -36,6 +35,10 @@ static IrSubReceiver *irs = new IrSubReceiver(lcd, ssm, sto);
 static YamahaTrigger *yt = new YamahaTrigger();
 static Display *disp = new Display(lcd, ssm, re);
 static MainMenu *mm = new MainMenu(ssm, lcd);
+
+static constexpr uint8_t BRN_LISTENERS = 3;
+static ButtonListener *brnListeners[BRN_LISTENERS] = {irs, lcd, mm};
+static Buttons *btn = new Buttons(brnListeners, BRN_LISTENERS);
 
 static constexpr uint8_t DEVICES = 8;
 static Device *dev[DEVICES] = {btn, re, irs, lcd, yt, disp, ssm, mm};

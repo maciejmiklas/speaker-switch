@@ -47,19 +47,7 @@ void IrSubReceiver::onSubToYamaha() {
     subCambridge = false;
 }
 
-void IrSubReceiver::onLearn() {
-    if (state != IrState::RECEIVING) {
-        return;
-    }
-    irLearnSignal1 = 0;
-    irLearnSignal2 = 0;
-    state = IrState::LEARNING;
-
-    lcd->printLine(0, "WAITING.....");
-    lcd->printLine(1, "WAITING.....");
-}
-
-void IrSubReceiver::learn() {
+void IrSubReceiver::learnNextCode() {
     uint32_t irin = IrReceiver.decodedIRData.decodedRawData;
 
     if (irLearnSignal1 == 0) {
@@ -81,11 +69,11 @@ void IrSubReceiver::learn() {
 void IrSubReceiver::printIrCode(const uint8_t row, const uint32_t signal) const {
     LOG_IR(F("%s S%d:%d"), NAME, row, signal);
     char buf[17];
-    snprintf(buf, sizeof(buf), "IR CODE %d:0x%lX", (row+1), (unsigned long) signal);
+    snprintf(buf, sizeof(buf), "IR %d:0x%lX", (row + 1), (unsigned long) signal);
     lcd->printLine(row, buf);
 }
 
-void IrSubReceiver::onCancel() {
+void IrSubReceiver::onBtnCancel() {
     if (state == IrState::RECEIVING) {
         return;
     }
@@ -101,9 +89,10 @@ void IrSubReceiver::onCancel() {
     exitMenu();
 }
 
-void IrSubReceiver::exitMenu() {
-    state = IrState::RECEIVING;
-    ssm->changeState(SystemState::IDLE);
+void IrSubReceiver::onBtnMenu() {
+    if (state == IrState::SHOW_CODES) {
+        exitMenu();
+    }
 }
 
 void IrSubReceiver::onBtnOk() {
@@ -133,7 +122,29 @@ void IrSubReceiver::onBtnOk() {
     sto->saveIrSignals(irSignal1, irSignal2);
 }
 
+void IrSubReceiver::exitMenu() {
+    state = IrState::RECEIVING;
+    ssm->changeState(SystemState::IDLE);
+}
+
+void IrSubReceiver::onLearn() {
+    if (state != IrState::RECEIVING) {
+        return;
+    }
+    ssm->changeState(SystemState::SUBMENU);
+
+    irLearnSignal1 = 0;
+    irLearnSignal2 = 0;
+    state = IrState::LEARNING;
+
+
+    lcd->printLine(0, "WAITING.....");
+    lcd->printLine(1, "WAITING.....");
+}
+
 void IrSubReceiver::onShowCodes() {
+    ssm->changeState(SystemState::SUBMENU);
+
     state = IrState::SHOW_CODES;
     printIrCode(0, irSignal1);
     printIrCode(1, irSignal2);
@@ -162,7 +173,7 @@ void IrSubReceiver::onCycle() {
     }
 
     if (state == IrState::LEARNING) {
-        learn();
+        learnNextCode();
     } else {
         processIr();
     }
@@ -178,12 +189,10 @@ void IrSubReceiver::setup() {
         LOG_IR(F("%s Loaded IR codes: 0x%lX, 0x%lX"), NAME, (unsigned long)irSignal1, (unsigned long)irSignal2);
     }
 
-    EB_REG(BusEvent::IR_SUB_LEARN, this, learn);
+    EB_REG(BusEvent::IR_SUB_LEARN, this, onLearn);
     EB_REG(BusEvent::IR_SUB_SHOW_CODES, this, onShowCodes);
     EB_REG(BusEvent::SPK_TO_YAMAHA, this, onSpeakerToYamaha);
     EB_REG(BusEvent::SPK_TO_CAMBRIDGE, this, onSpeakerToCambridge);
     EB_REG(BusEvent::SUB_TO_YAMAHA, this, onSubToYamaha);
     EB_REG(BusEvent::SUB_TO_CAMBRIDGE, this, onSubToCambridge);
-    EB_REG(BusEvent::BTN_OK, this, onBtnOk);
-    EB_REG(BusEvent::BTN_CANCEL, this, onCancel);
 }

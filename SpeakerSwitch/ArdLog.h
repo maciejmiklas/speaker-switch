@@ -140,7 +140,7 @@ private:
 
     uint16_t lastFreeRam = 0;
 
-    inline void resetBuf(char *buf, uint8_t size);
+    static inline void resetBuf(char *buf, uint8_t size);
 
     inline void resetSbuf();
 

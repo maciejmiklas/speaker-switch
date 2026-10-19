@@ -19,8 +19,8 @@
 
 static Buttons *refButtons;
 
-Buttons::Buttons()
-    : processMs(0), repeatMs(0), lastButton(0) {
+Buttons::Buttons(ButtonListener **listeners, uint8_t listenersCount)
+    : btnListeners(listeners), listenerCount(listenersCount), processMs(0), repeatMs(0), lastButton(0) {
 }
 
 void Buttons::setup() {
@@ -57,21 +57,24 @@ bool Buttons::canProcess(const uint8_t pin) {
 }
 
 void Buttons::readButtons() {
-
     if (canProcess(BT_PIN_MENU)) {
         LOG_BT(F("%s MENU"), NAME);
-        eb_fire(BusEvent::BTN_MENU);
         eb_fire(BusEvent::BTN_ANY);
-
+        for (uint8_t i = 0; i < listenerCount; i++) {
+            btnListeners[i]->onBtnMenu();
+        }
     } else if (canProcess(BT_PIN_OK)) {
         LOG_BT(F("%s OK"), NAME);
-        eb_fire(BusEvent::BTN_OK);
         eb_fire(BusEvent::BTN_ANY);
-
+        for (uint8_t i = 0; i < listenerCount; i++) {
+            btnListeners[i]->onBtnOk();
+        }
     } else if (canProcess(BT_PIN_CANCEL)) {
         LOG_BT(F("%s CANCEL"), NAME);
-        eb_fire(BusEvent::BTN_CANCEL);
         eb_fire(BusEvent::BTN_ANY);
+        for (uint8_t i = 0; i < listenerCount; i++) {
+            btnListeners[i]->onBtnCancel();
+        }
     }
 }
 

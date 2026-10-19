@@ -30,44 +30,35 @@ enum class BusEvent: uint8_t {
     /* 12V yamaha trigger is off. */
     YAMAHA_TRIGGER_OFF = 1,
 
-    /* Button MENU pressed. */
-    BTN_MENU = 2,
-
-    /* Button OK pressed. */
-    BTN_OK = 3,
-
-    /* Button CANCEL pressed. */
-    BTN_CANCEL = 4,
-
     /* Any pressed. */
-    BTN_ANY = 5,
+    BTN_ANY = 2,
 
     /* IR command to flip SUB. */
-    IR_SUB_CMD = 6,
+    IR_SUB_CMD = 3,
 
     /* IR learn mode on for SUB. */
-    IR_SUB_LEARN = 7,
+    IR_SUB_LEARN = 4,
 
-    IR_SUB_SHOW_CODES = 8,
+    IR_SUB_SHOW_CODES = 5,
 
     /* Sub switched to Yamaha */
-    SUB_TO_YAMAHA = 9,
+    SUB_TO_YAMAHA = 6,
 
     /* Sub switched to Cambridge */
-    SUB_TO_CAMBRIDGE = 10,
+    SUB_TO_CAMBRIDGE = 7,
 
     /* Speakers and sub switched to Yamaha */
-    SPK_TO_YAMAHA = 11,
+    SPK_TO_YAMAHA = 8,
 
     /* Speakers and sub switched to Cambridge */
-    SPK_TO_CAMBRIDGE = 12,
+    SPK_TO_CAMBRIDGE = 9,
 
-    SYSTEM_STATE_CHANGE = 13,
+    SYSTEM_STATE_CHANGE = 10,
 
-    LCD_BRIGHTNESS_SETUP = 14,
+    LCD_BRIGHTNESS_SETUP = 11,
 
     /* Number of elements in this enum. */
-    COUNT = 15
+    COUNT = 12
 };
 
 void eb_fire(BusEvent event, ...);

@@ -64,9 +64,9 @@ void LcdDisplay::printLines(const char *line1, const char *line2) {
 
 void LcdDisplay::onBrightnessSetup() {
     printLine(0, "BRIGHTNESS");
-    changeBrightnessActive = true;
     printBrightness();
-    ssm->changeState(SystemState::CHANGE_BRIGHTNESS);
+    ssm->changeState(SystemState::SUBMENU);
+    changeBrightnessActive = true;
 }
 
 void LcdDisplay::printBrightness() {
@@ -88,6 +88,10 @@ void LcdDisplay::onSystemStateChange(const SystemState state) {
     }
 }
 
+void LcdDisplay::onBtnMenu() {
+    onBtnCancel();
+}
+
 void LcdDisplay::onBtnOk() {
     if (!changeBrightnessActive) {
         return;
@@ -103,6 +107,7 @@ void LcdDisplay::onBtnCancel() {
     if (!changeBrightnessActive) {
         return;
     }
+    changeBrightnessActive = false;
     printClosing();
 
     ssm->changeState(SystemState::IDLE);
@@ -121,7 +126,8 @@ void LcdDisplay::onCycle() {
         } else {
             digitalWriteBacklight(LOW);
         }
-    } else {
+    } else if(pwmCounter != 0) {
+        pwmCounter = 0;
         digitalWriteBacklight(HIGH);
     }
 }
@@ -144,7 +150,5 @@ void LcdDisplay::setup() {
     sto->loadBrightness(brightness);
 
     EB_REG(BusEvent::LCD_BRIGHTNESS_SETUP, this, onBrightnessSetup);
-    EB_REG(BusEvent::BTN_CANCEL, this, onBtnCancel);
-    EB_REG(BusEvent::BTN_OK, this, onBtnOk);
     EB_REG_ARG(BusEvent::SYSTEM_STATE_CHANGE, this, onSystemStateChange, SystemState);
 }

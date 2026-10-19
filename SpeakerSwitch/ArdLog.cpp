@@ -68,7 +68,7 @@ void Logger::logv(const __FlashStringHelper *ifsh, va_list va) {
     resetSbuf();
 
     copyPGM(ifsh);
-    vsprintf(sbuf, pgbuf, va);
+    vsnprintf(sbuf, AL_SBUF_SIZE, pgbuf, va);
     Serial.println(sbuf);
 }
 

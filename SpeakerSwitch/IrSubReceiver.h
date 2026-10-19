@@ -24,6 +24,7 @@
 #include "LcdDisplay.h"
 #include "SystemStateManager.h"
 #include "Storage.h"
+#include "ButtonListener.h"
 #include <EEPROM.h>
 
 enum class IrState: uint8_t {
@@ -33,29 +34,23 @@ enum class IrState: uint8_t {
     SHOW_CODES
 };
 
-class IrSubReceiver : public Device {
+class IrSubReceiver : public Device, public ButtonListener {
 public:
     IrSubReceiver(LcdDisplay *lcd, SystemStateManager *ssm, Storage *sto);
 
     void onLearn();
-
     void onShowCodes();
-
-    void onBtnOk();
-
-    void onCancel();
-
     void onSpeakerToYamaha();
-
     void onSpeakerToCambridge();
-
     void onSubToYamaha();
-
     void onSubToCambridge();
 
     void setup() override; // from Device.h
-
     void onCycle() override; // from Device.h
+
+    void onBtnCancel() override; // from ButtonListener
+    void onBtnMenu() override; // from ButtonListener
+    void onBtnOk() override; // from ButtonListener
 
 private:
     static constexpr const char *NAME = "IR";
@@ -75,7 +70,7 @@ private:
     IrState state;
     bool subCambridge;
 
-    void learn();
+    void learnNextCode();
 
     void processIr();
 

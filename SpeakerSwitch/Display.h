@@ -31,15 +31,10 @@ public:
     Display(LcdDisplay *lcd, SystemStateManager *ssm, Relay *relay);
 
     void onYamahaTriggerOn();
-
     void onYamahaTriggerOff();
-
     void onRemoteInput();
-
     void onSystemStateChanged(SystemState state);
-
     void setup() override; // from Device.h
-
     void onCycle() override; // from Device.h
 
 private:

@@ -30,7 +30,6 @@ public:
     void reinitialize();
 
     void setup() override;  // from Device.h
-
     void onCycle() override; // from Device.h
 
 private:

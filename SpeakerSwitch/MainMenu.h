@@ -21,6 +21,7 @@
 #include "Device.h"
 #include "SystemStateManager.h"
 #include "LcdDisplay.h"
+#include "ButtonListener.h"
 
 enum class MenuPos: uint8_t {
     FIRST = 0,
@@ -36,20 +37,18 @@ enum class MenuPos: uint8_t {
     LAST = LCD_BRIGHTNESS
 };
 
-class MainMenu : public Device {
+class MainMenu : public Device, public ButtonListener {
 public:
     MainMenu(SystemStateManager *sm, LcdDisplay *lcd);
-
-    void onBtnMenu();
-
-    void onBtnOk() const;
-
-    void onBtnCancel() const;
 
     void onSystemStateChange(SystemState state);
 
     void setup() override; // from Device.h
     void onCycle() override; // from Device.h
+
+    void onBtnCancel() override; // from ButtonListener
+    void onBtnMenu() override; // from ButtonListener
+    void onBtnOk() override; // from ButtonListener
 
 private:
     static constexpr const char *NAME = "MM";

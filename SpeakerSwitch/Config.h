@@ -60,7 +60,7 @@ static constexpr uint8_t BT_PIN_MENU = PIN_A3;
 static constexpr uint8_t BT_PIN_OK = PIN_A1;
 static constexpr uint8_t BT_PIN_CANCEL = PIN_A2;
 static constexpr uint8_t BT_PRESS_MS = 50;
-static constexpr uint8_t BT_REP_PRESS_MS = 200;
+static constexpr uint8_t BT_REP_PRESS_MS = 250;
 
 // ######## YamahaTrigger(YT) ########
 /* Number of milliseconds that the 12V amp reading has to remain low or high to flip the state. */

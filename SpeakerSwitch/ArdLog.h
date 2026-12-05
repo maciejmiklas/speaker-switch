@@ -24,7 +24,7 @@
 #define LOG false
 
 /** Enable logger for: SpeakerSwitch */
-#define LOG_SW_ON true
+#define LOG_SW_ON false
 #if LOG && LOG_SW_ON
     #define LOG_SW(...) log(__VA_ARGS__)
 #else
@@ -40,7 +40,7 @@
 #endif
 
 /** Enable logger for: Buttons */
-#define LOG_BT_ON true
+#define LOG_BT_ON false
 #if LOG && LOG_BT_ON
     #define LOG_BT(...) log(__VA_ARGS__)
 #else
@@ -48,7 +48,7 @@
 #endif
 
 /** Enable logger for: YamahaTrigger */
-#define LOG_YT_ON true
+#define LOG_YT_ON false
 #if LOG && LOG_YT_ON
     #define LOG_YT(...) log(__VA_ARGS__)
 #else
@@ -56,7 +56,7 @@
 #endif
 
 /** Enable logger for: Relay */
-#define LOG_RE_ON true
+#define LOG_RE_ON false
 #if LOG && LOG_RE_ON
     #define LOG_RE(...) log(__VA_ARGS__)
 #else
@@ -64,7 +64,7 @@
 #endif
 
 /** Enable logger for: IrSubReceiver */
-#define LOG_IR_ON true
+#define LOG_IR_ON false
 #if LOG && LOG_IR_ON
     #define LOG_IR(...) log(__VA_ARGS__)
 #else
@@ -80,7 +80,7 @@
 #endif
 
 /** Enable logger for: Display */
-#define LOG_DS_ON true
+#define LOG_DS_ON false
 #if LOG && LOG_DS_ON
     #define LOG_DS(...) log(__VA_ARGS__)
 #else
@@ -88,7 +88,7 @@
 #endif
 
 /** Enable logger for: SystemStateManager */
-#define LOG_SM_ON true
+#define LOG_SM_ON false
 #if LOG && LOG_SM_ON
     #define LOG_SM(...) log(__VA_ARGS__)
 #else
@@ -96,7 +96,7 @@
 #endif
 
 /** Enable logger for: MainMenu */
-#define LOG_MM_ON true
+#define LOG_MM_ON false
 #if LOG && LOG_MM_ON
     #define LOG_MM(...) log(__VA_ARGS__)
 #else

@@ -41,6 +41,9 @@ void Buttons::onCycle() {
 
 bool Buttons::canProcess(const uint8_t pin) {
     if (digitalRead(pin) != LOW) {
+        if (lastButton == pin) {
+            lastButton = 0; // released, next press fires immediately
+        }
         return false;
     }
 

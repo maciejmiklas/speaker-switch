@@ -33,7 +33,6 @@ bool Storage::loadIrSignals(uint32_t &irSignal1, uint32_t &irSignal2) {
     return true;
 }
 
-
 bool Storage::magicCorrect() {
     uint32_t magic;
     EEPROM.get(EEPROM_MAGIC_ADDR, magic);

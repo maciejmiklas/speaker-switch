@@ -33,9 +33,9 @@ void MainMenu::onBtnMenu() {
     LOG_MM(F("%s MENU %d - %d"), NAME, static_cast<uint8_t>(pos), static_cast<uint8_t>(sm->get()));
     sm->changeState(SystemState::MAIN_MENU);
 
-    // Move to next position, wrap to first when reaching end
+    // Move to next position, wrap to first item when reaching end
     if (pos == MenuPos::LAST) {
-        pos = MenuPos::FIRST;
+        pos = MenuPos::SPK_TO_CAM;
     }else {
         pos = static_cast<MenuPos>(static_cast<uint8_t>(pos) + 1);
     }

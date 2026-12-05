@@ -83,13 +83,18 @@ void LcdDisplay::printBrightness() {
 void LcdDisplay::onSystemStateChange(const SystemState state) {
     if (changeBrightnessActive && state == SystemState::IDLE) {
         changeBrightnessActive = false;
-        digitalWrite(LC_LCD_K, HIGH);
         sto->saveBrightness(brightness);
     }
 }
 
 void LcdDisplay::onBtnMenu() {
-    onBtnCancel();
+    if (!changeBrightnessActive) {
+        return;
+    }
+    changeBrightnessActive = false;
+    printClosing();
+    sto->saveBrightness(brightness);
+    ssm->changeState(SystemState::IDLE);
 }
 
 void LcdDisplay::onBtnOk() {
@@ -108,8 +113,8 @@ void LcdDisplay::onBtnCancel() {
         return;
     }
     changeBrightnessActive = false;
-    printClosing();
-
+    printAborting();
+    sto->loadBrightness(brightness);
     ssm->changeState(SystemState::IDLE);
 }
 
@@ -131,7 +136,6 @@ void LcdDisplay::onCycle() {
         digitalWriteBacklight(HIGH);
     }
 }
-
 
 void LcdDisplay::digitalWriteBacklight(const uint8_t val) {
     if (digitalWriteBacklightVal != val) {

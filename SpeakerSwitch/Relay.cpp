@@ -54,11 +54,13 @@ inline void Relay::switchSpkToCambridge() {
 
 inline void Relay::switchSubToYamaha() {
     digitalWrite(RE_SUB_PIN, LOW);
+    digitalWrite(RE_SUB_LED_PIN, HIGH);
     subToCambridge = false;
 }
 
 inline void Relay::switchSubToCambridge() {
     digitalWrite(RE_SUB_PIN, HIGH);
+    digitalWrite(RE_SUB_LED_PIN, LOW);
     subToCambridge = true;
 }
 
@@ -66,6 +68,8 @@ void Relay::setup() {
 
     pinMode(RE_SUB_PIN, OUTPUT);
     pinMode(RE_SPK_PIN, OUTPUT);
+ pinMode(RE_SUB_LED_PIN, OUTPUT);
+
 
     EB_REG(BusEvent::SPK_TO_YAMAHA, this, onSpeakerToYamaha);
     EB_REG(BusEvent::SPK_TO_CAMBRIDGE, this, onSpeakerToCambridge);

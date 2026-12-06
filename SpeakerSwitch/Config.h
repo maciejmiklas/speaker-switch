@@ -70,6 +70,7 @@ static constexpr uint8_t YT_TRIG_PIN = AIO_4;
 // ######## Relay(RE) ########
 static constexpr uint8_t RE_SUB_PIN = DIO_6;
 static constexpr uint8_t RE_SPK_PIN = DIO_8;
+static constexpr uint8_t RE_SUB_LED_PIN = AIO_5;
 
 // ######## IrReceiver(IR) ########
 static constexpr uint8_t IR_RECEIVE_PIN = DIO_9;

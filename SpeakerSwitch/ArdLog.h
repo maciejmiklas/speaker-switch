@@ -64,7 +64,7 @@
 #endif
 
 /** Enable logger for: IrSubReceiver */
-#define LOG_IR_ON false
+#define LOG_IR_ON true
 #if LOG && LOG_IR_ON
     #define LOG_IR(...) log(__VA_ARGS__)
 #else

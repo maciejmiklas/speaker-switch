@@ -67,7 +67,7 @@ void IrSubReceiver::learnNextCode() {
 }
 
 void IrSubReceiver::printIrCode(const uint8_t row, const uint32_t signal) const {
-    LOG_IR(F("%s S%d:%d"), NAME, row, signal);
+    LOG_IR(F("%s S%d:0x%lX"), NAME, row, (unsigned long)signal);
     char buf[17];
     snprintf(buf, sizeof(buf), "IR %d:0x%lX", (row + 1), (unsigned long) signal);
     lcd->printLine(row, buf);
@@ -157,8 +157,10 @@ void IrSubReceiver::processIr() {
 
     lastChangeMs = util_ms();
     uint32_t irin = IrReceiver.decodedIRData.decodedRawData;
+    IrReceiver.printIRResultShort(&Serial);
+    LOG_IR(F("%s IN:0x%lX"), NAME, (unsigned long)irin);
     if (irin == irSignal1 || irin == irSignal2) {
-        LOG_IR(F("%s CMD:%d"), NAME, irin);
+        LOG_IR(F("%s CMD:0x%lX"), NAME, (unsigned long)irin);
 
         eb_fire(BusEvent::IR_SUB_CMD);
 
